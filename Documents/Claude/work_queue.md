@@ -1,5 +1,5 @@
 # Work queue: TimeClean   (updated 2026-12-27)
-Next IDs: Q005 · S001 · W013 · D003 · T001 · B001 · L001 · R001
+Next IDs: Q005 · S001 · W016 · D003 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q005 · S001 · W013 · D003 · T001 · B001 · L001 · R001
 - **Rounding check**: does ROS time, rounded to the sensor's sampling interval, match the trigger time?
 
 ## Priorities
-*As of: 2026-12-27 05:10*
+*As of: 2026-12-27 05:40*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first); 7 cards or fewer recommended. Only this repo's own work. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Every time check that reports "passed" was really made
@@ -31,8 +31,10 @@ Next IDs: Q005 · S001 · W013 · D003 · T001 · B001 · L001 · R001
 - **Duration:** Claude 1 h, Sean 10 min
 - **Can start:** when Sean lifts the hold on code fixes
 - **Waits on:** Sean's word (D002: no code fixes until the repos are compared)
-- **As of:** 2026-12-27 05:10
+- **As of:** 2026-12-27 05:40
 - **W-items:**
+  - W014 (Claude, waiting): the code states what ROS_Time means, when the data was made or when it arrived in the bag. No function says it now, and the model fitted on GPS sensors is applied to all sensors (cleanTimeInStruct lines 1097, 1443), so a mix shifts the others; next: compare one sensor's GPSfromROS_Time with both kinds of ROS_Time
+  - W015 (Claude, waiting): the repeated-values check says "repeats" only for repeats; now one NaN among good values also fails it (checkIfFieldHasRepeatedValues line 241); next: call it with [1 2 NaN 4]'
   - W002 (Claude, waiting): the emptied time check function is retired or restored, and the 7 test scripts that call it work; next: run its test script, expected to stop at line 29 because `offending_sensor` is never set
   - W003 (Claude, waiting): the rounding check is on again, or its removal is recorded (cleanTimeInStruct lines 1149-1174); next: run it on `ExampleData_cleanData3.mat` and see which sensors fail
   - W004 (Claude, waiting): two results are tested as their names say: `ROS_Time_calibrated_to_GPS_Time` is set to 1 with no test (line 1101), and `..._start_end_across_all_sensors` looks at GPS sensors only, with 0.05 s at first and 0.005 s after a fix (lines 1479, 1521); next: feed it a non-GPS sensor that starts 1 s late
@@ -100,6 +102,7 @@ Next IDs: Q005 · S001 · W013 · D003 · T001 · B001 · L001 · R001
 - **W002:** test scripts that call the emptied function: its own, and those of convertROSTimeToSeconds, correctTimeZoneErrorsInGPSTime, recalculateTriggerTimes, sortSensorDataByGPSTime, trimDataToCommonStartEndGPSTimes, trimRepeatsFromField. The comment at cleanTimeInStruct line 309 ("the following sections need to be deleted later") says the opposite of the November move.
 
 ## Finished (newest first)
+- 2026-12-27 W013 REQ_DataCleanClassLibrary_W011 answered by reading: the save over example data is still here (W009), the stop on repeated values is not, no active function handles the Ouster LiDAR by name, and nothing uses Bag_Time.
 - 2026-12-27 W012 Written-on dates, first authors and git hashes of every function sent as an added request (REQ_TimeClean_W012), asked for by the Kit's session.
 - 2026-12-27 W001 List of every function sent to DataCleanClassLibrary as a request (REQ_TimeClean_W001).
 - 2026-12-27 Repo set up for Claude: `CLAUDE.md` filled in from the code, records drafted (skill bc-setup).
