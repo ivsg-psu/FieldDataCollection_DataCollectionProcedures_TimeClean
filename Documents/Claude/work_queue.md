@@ -1,5 +1,5 @@
 # Work queue: TimeClean   (updated 2026-12-27)
-Next IDs: Q005 · S001 · W012 · D003 · T001 · B001 · L001 · R001
+Next IDs: Q005 · S001 · W013 · D003 · T001 · B001 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -100,6 +100,7 @@ Next IDs: Q005 · S001 · W012 · D003 · T001 · B001 · L001 · R001
 - **W002:** test scripts that call the emptied function: its own, and those of convertROSTimeToSeconds, correctTimeZoneErrorsInGPSTime, recalculateTriggerTimes, sortSensorDataByGPSTime, trimDataToCommonStartEndGPSTimes, trimRepeatsFromField. The comment at cleanTimeInStruct line 309 ("the following sections need to be deleted later") says the opposite of the November move.
 
 ## Finished (newest first)
+- 2026-12-27 W012 Written-on dates, first authors and git hashes of every function sent as an added request (REQ_TimeClean_W012), asked for by the Kit's session.
 - 2026-12-27 W001 List of every function sent to DataCleanClassLibrary as a request (REQ_TimeClean_W001).
 - 2026-12-27 Repo set up for Claude: `CLAUDE.md` filled in from the code, records drafted (skill bc-setup).
 - 2026-12-27 Project set up from Claude_BrennanStarterKit (core, matlab).
